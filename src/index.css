@@ -1,0 +1,111 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  html {
+    scroll-behavior: smooth;
+    scroll-padding-top: 5.5rem;
+  }
+
+  body {
+    font-family: 'Inter', system-ui, -apple-system, sans-serif;
+    background-color: #06090f;
+    color: #f1f5f9;
+    overflow-x: hidden;
+    -webkit-tap-highlight-color: transparent;
+  }
+
+  h1,
+  h2,
+  h3,
+  .font-display {
+    font-family: 'Rajdhani', system-ui, sans-serif;
+    letter-spacing: 0.02em;
+  }
+
+  /* Realistic tactile press physics across all interactive controls */
+  button,
+  a[href],
+  [role='button'],
+  [role='tab'],
+  label:has(input[type='radio']) {
+    transition-property: transform, box-shadow, background-color, border-color, color, opacity;
+    transition-duration: 160ms;
+    transition-timing-function: cubic-bezier(0.22, 1, 0.36, 1);
+  }
+
+  button:active,
+  a[href]:active,
+  [role='button']:active,
+  [role='tab']:active,
+  label:has(input[type='radio']):active {
+    transform: scale(0.965) translateY(1px);
+  }
+}
+
+@layer utilities {
+  .bg-metal-surface {
+    background: linear-gradient(145deg, rgba(20, 28, 43, 0.92) 0%, rgba(11, 17, 32, 0.96) 100%);
+  }
+
+  .border-metal {
+    border: 1px solid rgba(203, 213, 225, 0.12);
+  }
+
+  .text-gradient-metal {
+    background: linear-gradient(180deg, #ffffff 0%, #cbd5e1 100%);
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+  }
+
+  .text-gradient-gold {
+    background: linear-gradient(135deg, #fbbf24 0%, #f59e0b 60%, #d97706 100%);
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+  }
+}
+
+@keyframes subtleSpin {
+  from {
+    transform: rotate(0deg);
+  }
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+@keyframes tactileRipple {
+  0% {
+    transform: translate(-50%, -50%) scale(0.2);
+    opacity: 0.75;
+  }
+  100% {
+    transform: translate(-50%, -50%) scale(2.8);
+    opacity: 0;
+  }
+}
+
+.animate-gear-slow {
+  animation: subtleSpin 28s linear infinite;
+}
+
+.animate-tactile-ripple {
+  animation: tactileRipple 460ms cubic-bezier(0.16, 1, 0.3, 1) forwards;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+  .animate-gear-slow,
+  .animate-tactile-ripple {
+    animation: none;
+  }
+  button:active,
+  a[href]:active,
+  [role='button']:active,
+  [role='tab']:active {
+    transform: none;
+  }
+}
